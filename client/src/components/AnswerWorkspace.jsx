@@ -163,6 +163,7 @@ export default function AnswerWorkspace({
           </div>
           <div className="flex items-center gap-2">
             {data && <span className="text-xs text-slate-500">~{countAnswerWords(data.sections)} words</span>}
+
             <button type="button" onClick={onRegenerate} disabled={loading} className={BUTTON}>
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
               Regenerate
@@ -194,6 +195,7 @@ export default function AnswerWorkspace({
           ))}
 
           <div className="flex flex-wrap items-center gap-2 border-t border-slate-800 pt-4 text-xs">
+            <p className="text-xs text-amber-300">AI-generated answer. Verify with your textbook.</p>
             <span className="text-slate-500">Sources:</span>
             {data.sources.map((src) => {
               const meta = SOURCE_META[src.source] || SOURCE_META.ai;
